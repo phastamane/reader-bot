@@ -33,3 +33,33 @@ export type ParsedTelegramPost = {
     size: number | null
   }>
 }
+
+export type NormalizedMediaType =
+  | 'photo'
+  | 'video'
+  | 'animation'
+  | 'video-note'
+  | 'document'
+  | 'audio'
+  | 'voice'
+  | 'sticker'
+  | 'link-preview'
+  | 'unknown'
+
+export interface NormalizedMedia {
+  messageId: number
+  type: NormalizedMediaType
+
+  fileId: string | null
+  uniqueFileId: string | null
+
+  fileName: string | null
+  mimeType: string | null
+
+  width: number | null
+  height: number | null
+  duration: number | null
+  size: number | null
+
+  url: string | null
+}
