@@ -1,4 +1,4 @@
-import fs from 'fs/promises'
+import { savePostsToDatabase } from './database/importPosts.js'
 import { tg } from './api/connect.js'
 import { groupTelegramMessages } from './utils/group-messages.js'
 import { normalizeMessageGroup } from './utils/normalizePosts.js'
@@ -9,12 +9,8 @@ const messages = await tg.getHistory(channelId, { limit: 20 })
 const grouped = groupTelegramMessages(messages)
 
 try {
-  const sortedMessages = []
-  for (let el of grouped) {
-    sortedMessages.push(normalizeMessageGroup(el))
-  }
-  const json = await JSON.stringify(sortedMessages, null, 2)
-  await fs.writeFile('messages.json', json, 'utf-8')
+  const sortedMessages = grouped.map(normalizeMessageGroup)
+  await savePostsToDatabase(sortedMessages)
 } catch (error) {
   console.log(error)
 }

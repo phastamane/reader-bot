@@ -77,7 +77,7 @@ export function normalizeMessageGroup(messages: RawMessage[]): ParsedTelegramPos
 
     // Для альбома используем ID сообщения, содержащего подпись.
     messageId: textMessage.id,
-    groupedId: textMessage.groupedId ?? null,
+    groupedId: textMessage.groupedId != null ? String(textMessage.groupedId) : null,
     messageIds: sorted.map((message) => message.id),
 
     publishedAt: textMessage.date,

@@ -13,5 +13,9 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
+  "code-runner.executorMap": {
+    "typescript": "pnpm exec tsx"
+  },
+  "code-runner.runInTerminal": true,
   "eslint.validate": ["javascript", "typescript"]
 }
