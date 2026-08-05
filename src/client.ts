@@ -4,8 +4,11 @@ import { groupTelegramMessages } from './utils/group-messages.js'
 import { normalizeMessageGroup } from './utils/normalizePosts.js'
 
 const self = await tg.start({})
-const channelId = await tg.getChat('temalebedev').then((res) => res.id)
-const messages = await tg.getHistory(channelId, { limit: 20 })
+const channelId = -1002322400017
+const messages = []
+for await (const message of tg.iterHistory(channelId)) {
+  messages.push(message)
+}
 const grouped = groupTelegramMessages(messages)
 
 try {

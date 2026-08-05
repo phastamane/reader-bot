@@ -66,5 +66,7 @@ export async function savePostsToDatabase(parsedPosts: ParsedTelegramPost[]) {
         }
       }
     }
-  } catch {}
+  } catch (error) {
+    console.log(error)
+  }
 }
