@@ -10,7 +10,7 @@ const SYSTEM_PROMPT = `Ты — ассистент для создания кр�
   
   Верни ТОЛЬКО JSON без пояснений:
   {
-    "file_name": 'string'
+    "file_name": "короткое-имя-файла",
     "title": "строка",
     "summary": "строка",
     "tags": ["тег1", "тег2"]
@@ -37,9 +37,10 @@ export async function summarizePost(model: string, text: string): Promise<Summar
     console.log(error)
   }
 
+  const firstLine = text.split('\n')[0]?.trim() || 'Без названия'
   return {
-    file_name: `no_sum${text.substring(0, 10)}`,
-    title: text.split('\n')[0].substring(0, 100) || 'Без названия',
+    file_name: 'no-summary',
+    title: firstLine.substring(0, 100),
     summary: text.substring(0, 300) + '...',
     tags: ['без_тегов'],
   }

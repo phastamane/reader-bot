@@ -29,6 +29,16 @@ function getMediaEmoji(type: string): string {
   return emojis[type] || '📎'
 }
 
+function safeFilename(name: string): string {
+  return (
+    name
+      .replace(/[\/\\?%*:|"<>]/g, '-')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 80) || 'post'
+  )
+}
+
 export async function generateMarkdown(
   post: PostData,
   llmResult: SummarizeResult,
@@ -41,7 +51,8 @@ export async function generateMarkdown(
   const dir = path.join(outputDir)
   await fs.ensureDir(dir)
 
-  const filename = `${llmResult.title}.md`
+  const baseName = safeFilename(llmResult.file_name || llmResult.title)
+  const filename = `${post.messageId}-${baseName}.md`
   const filepath = path.join(dir, filename)
 
   const tags = llmResult.tags.map((tag) => `\`#${tag}\``).join(' ')
