@@ -63,3 +63,10 @@ export interface NormalizedMedia {
 
   url: string | null
 }
+
+export interface SummarizeResult {
+  file_name: string
+  title: string
+  summary: string
+  tags: string[]
+}

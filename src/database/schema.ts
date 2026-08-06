@@ -27,6 +27,7 @@ export const posts = sqliteTable(
     forwards: integer('forwards'),
     commentsCount: integer('comments_count'),
     createdAt: text('created_at').default('CURRENT_TIMESTAMP'),
+    mdFilePath: text('md_file_path'),
   },
   (table) => ({
     // Защита от дубликатов: один канал + один message_id = уникально
